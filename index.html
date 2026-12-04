@@ -1,0 +1,205 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Challenge - Đỗ Ngọc Nhân Hiếu</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        :root { --primary: #4361ee; --secondary: #3a0ca3; --accent: #f72585; --success: #4cc9f0; --light: #f8f9fa; --dark: #212529; --shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        body { background: linear-gradient(135deg, #e0e7ff 0%, #f3e7ff 100%); min-height: 100vh; color: var(--dark); }
+        
+        /* Header */
+        header { background: white; padding: 1rem 2rem; box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 1.5rem; font-weight: 800; background: linear-gradient(90deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .level-display { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 0.6rem 1.5rem; border-radius: 50px; font-weight: 600; font-size: 1rem; box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3); }
+        .author { font-size: 0.9rem; color: #666; }
+        
+        /* Layout */
+        .container { display: flex; min-height: calc(100vh - 80px); }
+        
+        /* Sidebar */
+        aside { width: 260px; background: white; padding: 2rem 0; box-shadow: var(--shadow); }
+        .nav-btn { width: 100%; padding: 1rem 2rem; text-align: left; border: none; background: transparent; font-size: 1rem; cursor: pointer; transition: all 0.3s; border-left: 4px solid transparent; }
+        .nav-btn:hover, .nav-btn.active { background: rgba(67, 97, 238, 0.1); border-left-color: var(--primary); color: var(--primary); font-weight: 600; }
+        
+        /* Main Content */
+        main { flex: 1; padding: 2rem; overflow-y: auto; }
+        .page { display: none; animation: fadeIn 0.4s ease; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Cards & Sections */
+        .card { background: white; border-radius: 16px; padding: 2rem; box-shadow: var(--shadow); margin-bottom: 2rem; }
+        h2 { color: var(--primary); margin-bottom: 1.5rem; border-bottom: 3px solid var(--accent); padding-bottom: 0.5rem; display: inline-block; }
+        h3 { color: var(--secondary); margin: 1.2rem 0 0.8rem; }
+        
+        /* Home Page */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+        .stat-card { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 1.5rem; border-radius: 12px; text-align: center; }
+        .stat-card h3 { font-size: 2.5rem; color: white; }
+        .start-quiz-btn { background: linear-gradient(90deg, var(--accent), var(--primary)); color: white; border: none; padding: 1rem 3rem; font-size: 1.1rem; border-radius: 50px; cursor: pointer; font-weight: 600; margin-top: 1rem; transition: transform 0.3s; }
+        .start-quiz-btn:hover { transform: scale(1.05); }
+        
+        /* Quiz Page */
+        .progress-bar { height: 10px; background: #e9ecef; border-radius: 5px; margin-bottom: 1.5rem; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--success), var(--primary)); width: 0%; transition: width 0.3s; }
+        .question-card { background: white; border-radius: 16px; padding: 2rem; box-shadow: var(--shadow); }
+        .question-text { font-size: 1.2rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--dark); }
+        .option { padding: 1rem 1.5rem; border: 2px solid #e9ecef; border-radius: 10px; margin-bottom: 0.8rem; cursor: pointer; transition: all 0.3s; }
+        .option:hover { border-color: var(--primary); background: rgba(67, 97, 238, 0.05); }
+        .option.correct { border-color: #10b981; background: #d1fae5; }
+        .option.wrong { border-color: #ef4444; background: #fee2e2; }
+        .explanation { margin-top: 1rem; padding: 1rem; background: #fef3c7; border-radius: 8px; border-left: 4px solid #f59e0b; display: none; }
+        .btn { padding: 0.7rem 1.5rem; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; font-weight: 500; transition: all 0.3s; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--secondary); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        th, td { padding: 0.8rem 1rem; text-align: left; border-bottom: 1px solid #e5e7eb; }
+        th { background: var(--primary); color: white; }
+        tr:hover { background: #f9fafb; }
+        
+        /* Vocabulary */
+        .vocab-item { padding: 1rem; border-bottom: 1px solid #eee; }
+        .vocab-item:hover { background: #f0f4ff; }
+        .vocab-word { font-weight: 600; color: var(--primary); font-size: 1.1rem; }
+        .unit-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+        .unit-tab { padding: 0.5rem 1rem; background: #e5e7eb; border-radius: 6px; cursor: pointer; }
+        .unit-tab.active { background: var(--primary); color: white; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { flex-direction: column; }
+            aside { width: 100%; padding: 1rem; }
+            main { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">ENGLISH CHALLENGE</div>
+        <div class="author">Người thực hiện: <strong>Đỗ Ngọc Nhân Hiếu</strong></div>
+        <div class="level-display">Cấp độ: <span id="current-level">1</span></div>
+    </header>
+
+    <div class="container">
+        <aside>
+            <nav>
+                <button class="nav-btn active" data-page="home">🏠 Trang chủ</button>
+                <button class="nav-btn" data-page="quiz">📝 Làm bài Quiz</button>
+                <button class="nav-btn" data-page="grammar8">📘 Ngữ pháp Lớp 8</button>
+                <button class="nav-btn" data-page="tenses">⏰ 12 Thì Tiếng Anh</button>
+                <button class="nav-btn" data-page="vocab">📚 Từ vựng</button>
+                <button class="nav-btn" data-page="irregular">🔄 Động từ bất quy tắc</button>
+                <button class="nav-btn" data-page="stats">📊 Thống kê</button>
+            </nav>
+        </aside>
+
+        <main>
+            <!-- HOME PAGE -->
+            <section id="home" class="page active">
+                <div class="card">
+                    <h2>👋 Chào mừng đến với English Challenge!</h2>
+                    <p>Xin chào <strong>Đỗ Ngọc Nhân Hiếu</strong>! Đây là trang học Tiếng Anh của riêng bạn. Hãy bắt đầu luyện tập để nâng cao trình độ từng ngày nhé!</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3 id="stat-level">1</h3>
+                            <p>Cấp độ hiện tại</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="stat-total">0</h3>
+                            <p>Số lần làm bài</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="stat-percent">0%</h3>
+                            <p>Tỷ lệ hoàn thành</p>
+                        </div>
+                    </div>
+                    
+                    <button class="start-quiz-btn" onclick="switchPage('quiz')">🚀 Bắt đầu luyện tập ngay!</button>
+                </div>
+            </section>
+
+            <!-- QUIZ PAGE -->
+            <section id="quiz" class="page">
+                <div class="card">
+                    <h2>📝 Bài luyện tập Tiếng Anh</h2>
+                    <p><strong>Cấp độ:</strong> <span id="quiz-level">1</span> | 10 câu mỗi lượt — Đạt 10/10 sẽ tăng cấp độ!</p>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="quiz-progress"></div>
+                    </div>
+                    
+                    <div id="quiz-container">
+                        <button class="start-quiz-btn" onclick="startQuiz()">Bắt đầu bài kiểm tra</button>
+                    </div>
+                    
+                    <div id="result-container" style="display: none; text-align: center; margin-top: 2rem;">
+                        <h3>🎉 Kết quả của bạn</h3>
+                        <p style="font-size: 2rem; font-weight: bold; color: var(--primary);" id="final-score">0/10</p>
+                        <p id="result-message"></p>
+                        <button class="btn btn-primary" onclick="startQuiz()">Làm bài lại</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GRAMMAR 8 -->
+            <section id="grammar8" class="page">
+                <div class="card">
+                    <h2>📘 Ngữ pháp Tiếng Anh Lớp 8 — Global Success</h2>
+                    <div id="grammar8-content"></div>
+                </div>
+            </section>
+
+            <!-- 12 TENSES -->
+            <section id="tenses" class="page">
+                <div class="card">
+                    <h2>⏰ Tổng hợp 12 Thì Tiếng Anh</h2>
+                    <h3>Bảng tóm tắt 12 thì</h3>
+                    <div id="tenses-table"></div>
+                    
+                    <h3>Dấu hiệu nhận biết các thì</h3>
+                    <div id="signal-table"></div>
+                </div>
+            </section>
+
+            <!-- VOCABULARY -->
+            <section id="vocab" class="page">
+                <div class="card">
+                    <h2>📚 Từ vựng — Global Success Lớp 8</h2>
+                    <div class="unit-tabs" id="unit-tabs"></div>
+                    <div id="vocab-content"></div>
+                </div>
+            </section>
+
+            <!-- IRREGULAR VERBS -->
+            <section id="irregular" class="page">
+                <div class="card">
+                    <h2>🔄 Bảng động từ bất quy tắc</h2>
+                    <div id="irregular-table"></div>
+                </div>
+            </section>
+
+            <!-- STATISTICS -->
+            <section id="stats" class="page">
+                <div class="card">
+                    <h2>📊 Lịch sử & Thống kê học tập</h2>
+                    <p><strong>Cấp độ cao nhất đạt được:</strong> <span id="max-level">1</span></p>
+                    <p><strong>Tổng số lần làm bài:</strong> <span id="total-attempts">0</span></p>
+                    <p><strong>Số lần đạt 10/10:</strong> <span id="perfect-scores">0</span></p>
+                    <h3>Lịch sử kết quả:</h3>
+                    <div id="history-list">
+                        <p>Chưa có lịch sử học tập nào. Hãy làm bài Quiz để theo dõi tiến độ nhé!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
